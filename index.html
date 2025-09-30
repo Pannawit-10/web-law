@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กฎหมายเบื้องต้น - เข้าใจง่าย ใช้ได้จริง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.2s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-blue-600">⚖️ กฎหมายเบื้องต้น</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showSection('home')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition-colors">หน้าแรก</button>
+                    <button onclick="showSection('categories')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition-colors">หมวดกฎหมาย</button>
+                    <button onclick="showSection('qa')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition-colors">ถาม-ตอบ</button>
+                    <button onclick="showSection('documents')" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md font-medium transition-colors">เอกสารตัวอย่าง</button>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showSection('home'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">หน้าแรก</button>
+                <button onclick="showSection('categories'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">หมวดกฎหมาย</button>
+                <button onclick="showSection('qa'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">ถาม-ตอบ</button>
+                <button onclick="showSection('documents'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 w-full text-left">เอกสารตัวอย่าง</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Home Section -->
+        <div id="homeSection" class="fade-in">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+                    กฎหมายเบื้องต้น
+                    <span class="text-blue-600">เข้าใจง่าย</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    เรียนรู้กฎหมายที่ใกล้ตัว ด้วยภาษาเรียบง่าย พร้อมคำแนะนำที่ใช้ได้จริงในชีวิตประจำวัน
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="ค้นหากฎหมาย เช่น เช่าบ้าน, การลาหยุด, การหย่า..."
+                            class="w-full px-6 py-4 text-lg border-2 border-blue-300 rounded-full focus:outline-none focus:border-blue-500 shadow-lg"
+                        >
+                        <button onclick="searchLaw()" class="absolute right-2 top-2 bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-colors">
+                            🔍 ค้นหา
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="hidden max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-6 mb-8"></div>
+            </div>
+
+            <!-- Quick Access Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showSection('categories')">
+                    <div class="text-4xl mb-4">📚</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">หมวดกฎหมาย</h3>
+                    <p class="text-gray-600">เรียนรู้กฎหมายแต่ละประเภท แรงงาน ครอบครัว สัญญา และอื่นๆ</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showSection('qa')">
+                    <div class="text-4xl mb-4">💬</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">ถาม-ตอบกฎหมาย</h3>
+                    <p class="text-gray-600">ถามคำถามกฎหมายและรับคำตอบที่เข้าใจง่าย</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showSection('documents')">
+                    <div class="text-4xl mb-4">📄</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">เอกสารตัวอย่าง</h3>
+                    <p class="text-gray-600">ดาวน์โหลดแบบฟอร์มและเอกสารสำคัญ</p>
+                </div>
+            </div>
+
+            <!-- Popular Topics -->
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">🔥 หัวข้อยอดนิยม</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="searchSpecific('เช่าบ้าน')" class="bg-blue-100 text-blue-800 px-4 py-2 rounded-lg hover:bg-blue-200 transition-colors">การเช่าบ้าน</button>
+                    <button onclick="searchSpecific('การลาหยุด')" class="bg-green-100 text-green-800 px-4 py-2 rounded-lg hover:bg-green-200 transition-colors">สิทธิการลาหยุด</button>
+                    <button onclick="searchSpecific('การหย่า')" class="bg-purple-100 text-purple-800 px-4 py-2 rounded-lg hover:bg-purple-200 transition-colors">การหย่าร้าง</button>
+                    <button onclick="searchSpecific('ค่าปรับจราจร')" class="bg-red-100 text-red-800 px-4 py-2 rounded-lg hover:bg-red-200 transition-colors">ค่าปรับจราจร</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div id="categoriesSection" class="hidden fade-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">📚 หมวดกฎหมายเบื้องต้น</h1>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Labor Law -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('labor')">
+                    <div class="text-4xl mb-4">👷‍♂️</div>
+                    <h3 class="text-xl font-bold text-blue-600 mb-3">กฎหมายแรงงาน</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• สิทธิการลาหยุด</li>
+                        <li>• ค่าชดเชยเมื่อออกจากงาน</li>
+                        <li>• การทำงานล่วงเวลา</li>
+                        <li>• สิทธิแรงงานหญิง</li>
+                    </ul>
+                </div>
+
+                <!-- Family Law -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('family')">
+                    <div class="text-4xl mb-4">👨‍👩‍👧‍👦</div>
+                    <h3 class="text-xl font-bold text-green-600 mb-3">กฎหมายครอบครัว</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• การแต่งงานและหย่าร้าง</li>
+                        <li>• สิทธิในทรัพย์สิน</li>
+                        <li>• การรับมรดก</li>
+                        <li>• อำนาจปกครองบุตร</li>
+                    </ul>
+                </div>
+
+                <!-- Civil and Commercial Law -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('civil')">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-xl font-bold text-purple-600 mb-3">กฎหมายแพ่งและพาณิชย์</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• การทำสัญญา</li>
+                        <li>• การเช่าและซื้อ-ขาย</li>
+                        <li>• การกู้ยืมเงิน</li>
+                        <li>• ความรับผิดทางแพ่ง</li>
+                    </ul>
+                </div>
+
+                <!-- Criminal Law -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('criminal')">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-bold text-red-600 mb-3">กฎหมายอาญา</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• การลักทรัพย์</li>
+                        <li>• การหมิ่นประมาท</li>
+                        <li>• การฉ้อโกง</li>
+                        <li>• การทำร้ายร่างกาย</li>
+                    </ul>
+                </div>
+
+                <!-- Traffic Law -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('traffic')">
+                    <div class="text-4xl mb-4">🚗</div>
+                    <h3 class="text-xl font-bold text-orange-600 mb-3">กฎหมายจราจร</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• ค่าปรับการฝ่าฝืน</li>
+                        <li>• สิทธิเมื่อเกิดอุบัติเหตุ</li>
+                        <li>• การขับขี่เมาสุรา</li>
+                        <li>• ใบขับขี่หมดอายุ</li>
+                    </ul>
+                </div>
+
+                <!-- Consumer Rights -->
+                <div class="bg-white rounded-xl shadow-lg p-6 hover-scale cursor-pointer" onclick="showLawDetail('consumer')">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-bold text-teal-600 mb-3">สิทธิผู้บริโภค</h3>
+                    <ul class="text-gray-600 space-y-1">
+                        <li>• การคืนสินค้า</li>
+                        <li>• การร้องเรียนสินค้าเสีย</li>
+                        <li>• การโฆษณาเท็จ</li>
+                        <li>• สิทธิในข้อมูลสินค้า</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Law Detail Modal -->
+            <div id="lawDetailModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 id="lawDetailTitle" class="text-2xl font-bold"></h2>
+                            <button onclick="closeLawDetail()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                        </div>
+                        <div id="lawDetailContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q&A Section -->
+        <div id="qaSection" class="hidden fade-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">💬 ถาม-ตอบกฎหมาย</h1>
+            
+            <!-- Chatbot Interface -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">🤖 ถามคำถามกฎหมาย</h2>
+                <div id="chatMessages" class="bg-gray-50 rounded-lg p-4 h-64 overflow-y-auto mb-4">
+                    <div class="text-gray-600 text-center">พิมพ์คำถามของคุณด้านล่าง เช่น "ถูกโกงออนไลน์ทำยังไง?" หรือ "ถ้าโดนตำรวจเรียกตรวจต้องทำยังไง?"</div>
+                </div>
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="พิมพ์คำถามของคุณ..."
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"
+                        onkeypress="if(event.key==='Enter') sendMessage()"
+                    >
+                    <button onclick="sendMessage()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">ส่ง</button>
+                </div>
+            </div>
+
+            <!-- Popular Questions -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">❓ คำถามยอดนิยม</h2>
+                <div class="space-y-3">
+                    <button onclick="askQuestion('ถูกโกงออนไลน์ทำยังไง?')" class="w-full text-left p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <span class="font-medium">ถูกโกงออนไลน์ทำยังไง?</span>
+                    </button>
+                    <button onclick="askQuestion('ถ้าโดนตำรวจเรียกตรวจต้องทำยังไง?')" class="w-full text-left p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <span class="font-medium">ถ้าโดนตำรวจเรียกตรวจต้องทำยังไง?</span>
+                    </button>
+                    <button onclick="askQuestion('เจ้านายไม่จ่ายเงินเดือนทำยังไง?')" class="w-full text-left p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <span class="font-medium">เจ้านายไม่จ่ายเงินเดือนทำยังไง?</span>
+                    </button>
+                    <button onclick="askQuestion('เช่าบ้านแล้วเจ้าของบ้านไม่คืนเงินมัดจำ?')" class="w-full text-left p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                        <span class="font-medium">เช่าบ้านแล้วเจ้าของบ้านไม่คืนเงินมัดจำ?</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Section -->
+        <div id="documentsSection" class="hidden fade-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">📄 เอกสารตัวอย่าง</h1>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">สัญญากู้ยืมเงิน</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มสัญญากู้ยืมเงินระหว่างบุคคล</p>
+                    <button onclick="downloadDocument('loan')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">สัญญาเช่าบ้าน</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มสัญญาเช่าอสังหาริมทรัพย์</p>
+                    <button onclick="downloadDocument('rental')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">✋</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">หนังสือมอบอำนาจ</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มมอบอำนาจทั่วไป</p>
+                    <button onclick="downloadDocument('power')" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">📋</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">ใบลาหยุด</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มขอลาหยุดงาน</p>
+                    <button onclick="downloadDocument('leave')" class="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">ร้องเรียนผู้บริโภค</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มร้องเรียนสิทธิผู้บริโภค</p>
+                    <button onclick="downloadDocument('complaint')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">ใบเสร็จรับเงิน</h3>
+                    <p class="text-gray-600 mb-4">แบบฟอร์มใบเสร็จรับเงินทั่วไป</p>
+                    <button onclick="downloadDocument('receipt')" class="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors w-full">ดาวน์โหลด</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-2">⚖️ กฎหมายเบื้องต้น - เข้าใจง่าย ใช้ได้จริง</p>
+            <p class="text-gray-400 text-sm">ข้อมูลในเว็บไซต์นี้เป็นเพียงคำแนะนำเบื้องต้น ไม่ใช่คำปรึกษากฎหมายอย่างเป็นทางการ</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functions
+        function showSection(sectionName) {
+            const sections = ['homeSection', 'categoriesSection', 'qaSection', 'documentsSection'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+            document.getElementById(sectionName + 'Section').classList.remove('hidden');
+            document.getElementById(sectionName + 'Section').classList.add('fade-in');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        function searchLaw() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                displaySearchResults(query);
+            }
+        }
+
+        function searchSpecific(term) {
+            document.getElementById('searchInput').value = term;
+            displaySearchResults(term);
+        }
+
+        function displaySearchResults(query) {
+            const resultsDiv = document.getElementById('searchResults');
+            const results = getLawResults(query);
+            
+            resultsDiv.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-4">ผลการค้นหา: "${query}"</h3>
+                <div class="space-y-4">
+                    ${results.map(result => `
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h4 class="font-bold text-gray-800">${result.title}</h4>
+                            <p class="text-gray-600 mt-1">${result.content}</p>
+                            <div class="mt-2">
+                                <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">${result.category}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            resultsDiv.classList.remove('hidden');
+        }
+
+        function getLawResults(query) {
+            const lawDatabase = {
+                'เช่าบ้าน': [
+                    {
+                        title: 'สิทธิผู้เช่าบ้าน',
+                        content: 'ผู้เช่ามีสิทธิใช้ประโยชน์ในทรัพย์สินตามสัญญา และเจ้าของบ้านต้องคืนเงินมัดจำเมื่อสิ้นสุดสัญญา หากไม่มีความเสียหาย',
+                        category: 'กฎหมายแพ่ง'
+                    }
+                ],
+                'การลาหยุด': [
+                    {
+                        title: 'สิทธิการลาหยุดของลูกจ้าง',
+                        content: 'ลูกจ้างมีสิทธิลาป่วย ลากิจ ลาพักร้อน และลาคลอด ตามที่กฎหมายแรงงานกำหนด โดยนายจ้างไม่สามารถปฏิเสธได้หากมีเหตุผลสมควร',
+                        category: 'กฎหมายแรงงาน'
+                    }
+                ],
+                'การหย่า': [
+                    {
+                        title: 'ขั้นตอนการหย่าร้าง',
+                        content: 'การหย่าร้างทำได้ 2 วิธี คือ หย่าโดยความยินยอม หรือ ฟ้องหย่า โดยต้องมีเหตุตามที่กฎหมายกำหนด เช่น ทำร้ายร่างกาย หรือทอดทิ้ง',
+                        category: 'กฎหมายครอบครัว'
+                    }
+                ],
+                'ค่าปรับจราจร': [
+                    {
+                        title: 'ค่าปรับการฝ่าฝืนกฎจราจร',
+                        content: 'ขับรถเร็วเกินกำหนด ปรับ 1,000-4,000 บาท, ไม่คาดเข็มขัดนิรภัย ปรับ 500 บาท, ใช้โทรศัพท์ขณะขับ ปรับ 1,000 บาท',
+                        category: 'กฎหมายจราจร'
+                    }
+                ]
+            };
+
+            const queryLower = query.toLowerCase();
+            let results = [];
+            
+            for (const [key, value] of Object.entries(lawDatabase)) {
+                if (key.includes(queryLower) || queryLower.includes(key)) {
+                    results = results.concat(value);
+                }
+            }
+            
+            if (results.length === 0) {
+                results = [{
+                    title: 'ไม่พบข้อมูลที่ตรงกัน',
+                    content: 'ลองค้นหาด้วยคำอื่น เช่น "เช่าบ้าน", "การลาหยุด", "การหย่า", "ค่าปรับจราจร"',
+                    category: 'คำแนะนำ'
+                }];
+            }
+            
+            return results;
+        }
+
+        // Law detail functions
+        function showLawDetail(lawType) {
+            const lawDetails = {
+                'labor': {
+                    title: '👷‍♂️ กฎหมายแรงงาน',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-blue-600 mb-2">สิทธิการลาหยุด</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ลาป่วย: ไม่เกิน 30 วันต่อปี (มีใบรับรองแพทย์)</li>
+                                    <li>ลากิจ: ไม่เกิน 3 วันต่อปี</li>
+                                    <li>ลาพักร้อน: 6 วันต่อปี (ทำงานครบ 1 ปี)</li>
+                                    <li>ลาคลอด: 98 วัน (หญิง), 15 วัน (ชาย)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-blue-600 mb-2">ค่าชดเชยเมื่อออกจากงาน</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ทำงาน 120 วัน - 1 ปี: ค่าชดเชย 30 วัน</li>
+                                    <li>ทำงาน 1-3 ปี: ค่าชดเชย 90 วัน</li>
+                                    <li>ทำงาน 3-6 ปี: ค่าชดเชย 180 วัน</li>
+                                    <li>ทำงาน 6-10 ปี: ค่าชดเชย 240 วัน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'family': {
+                    title: '👨‍👩‍👧‍👦 กฎหมายครอบครัว',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-green-600 mb-2">การแต่งงาน</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>อายุขั้นต่ำ: ชาย 17 ปี, หญิง 17 ปี</li>
+                                    <li>ต้องจดทะเบียนที่เขต/อำเภอ</li>
+                                    <li>ต้องมีพยาน 2 คน</li>
+                                    <li>ห้ามแต่งงานกับญาติใกล้ชิด</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-green-600 mb-2">การหย่าร้าง</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>หย่าโดยความยินยอม: ไปจดทะเบียนร่วมกัน</li>
+                                    <li>ฟ้องหย่า: ต้องมีเหตุตามกฎหมาย</li>
+                                    <li>ทรัพย์สินสมรส: แบ่งครึ่งหนึ่ง</li>
+                                    <li>ค่าเลี้ยงดูบุตร: ตามความสามารถ</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'civil': {
+                    title: '📋 กฎหมายแพ่งและพาณิชย์',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-600 mb-2">การทำสัญญา</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ต้องมีข้อตกลงที่ชัดเจน</li>
+                                    <li>คู่สัญญาต้องมีความสามารถ</li>
+                                    <li>วัตถุประสงค์ต้องชอบด้วยกฎหมาย</li>
+                                    <li>สัญญาบางประเภทต้องทำเป็นหนังสือ</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-600 mb-2">การเช่าและซื้อ-ขาย</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>เช่าเกิน 3 ปี ต้องทำสัญญาเป็นหนังสือ</li>
+                                    <li>ผู้ขายต้องรับประกันสิทธิในทรัพย์สิน</li>
+                                    <li>สินค้าต้องตรงตามข้อตกลง</li>
+                                    <li>มีสิทธิบอกเลิกสัญญาหากผิดสัญญา</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'criminal': {
+                    title: '⚖️ กฎหมายอาญา',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-red-600 mb-2">การลักทรัพย์</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ลักทรัพย์ทั่วไป: จำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 6,000 บาท</li>
+                                    <li>ลักทรัพย์กลางคืน: จำคุกไม่เกิน 5 ปี</li>
+                                    <li>ลักทรัพย์มีอาวุธ: จำคุก 5-20 ปี</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-red-600 mb-2">การหมิ่นประมาท</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>หมิ่นประมาทต่อหน้า: จำคุกไม่เกิน 1 ปี หรือปรับไม่เกิน 20,000 บาท</li>
+                                    <li>หมิ่นประมาทเผยแพร่: จำคุกไม่เกิน 2 ปี หรือปรับไม่เกิน 200,000 บาท</li>
+                                    <li>สามารถฟ้องร้องได้ภายใน 3 เดือน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'traffic': {
+                    title: '🚗 กฎหมายจราจร',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-orange-600 mb-2">ค่าปรับการฝ่าฝืน</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ขับรถเร็วเกินกำหนด: 1,000-4,000 บาท</li>
+                                    <li>ไม่คาดเข็มขัดนิรภัย: 500 บาท</li>
+                                    <li>ใช้โทรศัพท์ขณะขับ: 1,000 บาท</li>
+                                    <li>ขับรถเมาสุรา: 5,000-20,000 บาท + จำคุก</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-orange-600 mb-2">สิทธิเมื่อเกิดอุบัติเหตุ</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>ได้รับการรักษาพยาบาลฟรี (พ.ร.บ.)</li>
+                                    <li>ค่าชดเชยความเสียหายจากประกัน</li>
+                                    <li>สิทธิฟ้องร้องผู้ก่อเหตุ</li>
+                                    <li>ต้องแจ้งตำรวจหากมีผู้เสียชีวิตหรือบาดเจ็บสาหัส</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                },
+                'consumer': {
+                    title: '🛡️ สิทธิผู้บริโภค',
+                    content: `
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-teal-600 mb-2">สิทธิพื้นฐาน</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>สิทธิได้รับข้อมูลที่ถูกต้อง</li>
+                                    <li>สิทธิเลือกซื้อสินค้าอย่างอิสระ</li>
+                                    <li>สิทธิได้รับความปลอดภัย</li>
+                                    <li>สิทธิได้รับการชดเชยความเสียหาย</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-teal-600 mb-2">การคืนสินค้า</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>สินค้าเสียภายใน 7 วัน: คืนได้เต็มจำนวน</li>
+                                    <li>สินค้าไม่ตรงตามโฆษณา: คืนได้</li>
+                                    <li>ซื้อออนไลน์: มีสิทธิคืนภายใน 7 วัน</li>
+                                    <li>ร้องเรียนได้ที่สำนักงานคุ้มครองผู้บริโภค</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const detail = lawDetails[lawType];
+            document.getElementById('lawDetailTitle').textContent = detail.title;
+            document.getElementById('lawDetailContent').innerHTML = detail.content;
+            document.getElementById('lawDetailModal').classList.remove('hidden');
+        }
+
+        function closeLawDetail() {
+            document.getElementById('lawDetailModal').classList.add('hidden');
+        }
+
+        // Chat functions
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                addChatMessage('user', message);
+                input.value = '';
+                setTimeout(() => {
+                    const response = getLegalAdvice(message);
+                    addChatMessage('bot', response);
+                }, 1000);
+            }
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function addChatMessage(sender, message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `mb-3 ${sender === 'user' ? 'text-right' : 'text-left'}`;
+            
+            messageDiv.innerHTML = `
+                <div class="inline-block max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
+                    sender === 'user' 
+                        ? 'bg-blue-600 text-white' 
+                        : 'bg-gray-200 text-gray-800'
+                }">
+                    ${message}
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getLegalAdvice(question) {
+            const responses = {
+                'ถูกโกงออนไลน์ทำยังไง?': `
+                    <strong>ขั้นตอนเมื่อถูกโกงออนไลน์:</strong><br>
+                    1. เก็บหลักฐาน (สกรีนช็อต, ใบเสร็จ)<br>
+                    2. แจ้งความที่สถานีตำรวจ<br>
+                    3. ร้องเรียนที่ธนาคาร (หากโอนเงิน)<br>
+                    4. แจ้ง กสทช. (หากเป็นการโกงผ่านโทรศัพท์)<br>
+                    5. ติดตาม DSI หากเงินเกิน 300,000 บาท
+                `,
+                'ถ้าโดนตำรวจเรียกตรวจต้องทำยังไง?': `
+                    <strong>สิทธิเมื่อถูกตำรวจเรียกตรวจ:</strong><br>
+                    1. ให้ความร่วมมือ แต่รู้สิทธิของตัวเอง<br>
+                    2. ขอดูบัตรประจำตัวเจ้าหน้าที่<br>
+                    3. สิทธิไม่ให้การที่เป็นโทษต่อตัวเอง<br>
+                    4. สิทธิมีทนายความ<br>
+                    5. หากถูกจับ ต้องแจ้งญาติภายใน 24 ชั่วโมง
+                `,
+                'เจ้านายไม่จ่ายเงินเดือนทำยังไง?': `
+                    <strong>เมื่อนายจ้างไม่จ่ายเงินเดือน:</strong><br>
+                    1. เก็บหลักฐานการทำงาน (สลิปเงินเดือน, สัญญา)<br>
+                    2. ทักท้วงเป็นลายลักษณ์อักษร<br>
+                    3. ร้องเรียนที่สำนักงานแรงงาน<br>
+                    4. ฟ้องศาลแรงงาน<br>
+                    5. ได้ดอกเบี้ย 15% ต่อปี หากชนะคดี
+                `,
+                'เช่าบ้านแล้วเจ้าของบ้านไม่คืนเงินมัดจำ?': `
+                    <strong>เมื่อเจ้าของบ้านไม่คืนเงินมัดจำ:</strong><br>
+                    1. ตรวจสอบสัญญาเช่า<br>
+                    2. ทำบันทึกส่งมอบทรัพย์สิน<br>
+                    3. ส่งหนังสือทวงถาม<br>
+                    4. ฟ้องศาลแพ่ง<br>
+                    5. เก็บหลักฐานความเสียหายทั้งหมด
+                `
+            };
+
+            return responses[question] || `
+                ขออภัย ยังไม่มีคำตอบสำหรับคำถามนี้ในระบบ<br>
+                แนะนำให้ปรึกษาทนายความหรือสอบถามที่:<br>
+                - ศูนย์ช่วยเหลือประชาชน 1111<br>
+                - สำนักงานคุ้มครองสิทธิและเสรีภาพ<br>
+                - สภาทนายความ
+            `;
+        }
+
+        // Document download functions
+        function downloadDocument(docType) {
+            const documents = {
+                'loan': {
+                    title: 'สัญญากู้ยืมเงิน',
+                    content: `สัญญากู้ยืมเงิน
+
+ข้าพเจ้า _________________________ อายุ _____ ปี
+ที่อยู่ _________________________________________________
+โทรศัพท์ _________________ (ผู้ให้กู้)
+
+ข้าพเจ้า _________________________ อายุ _____ ปี  
+ที่อยู่ _________________________________________________
+โทรศัพท์ _________________ (ผู้กู้)
+
+ได้ตกลงทำสัญญากู้ยืมเงินดังนี้
+
+1. ผู้ให้กู้ยินยอมให้ผู้กู้ยืมเงินจำนวน _____________ บาท
+2. อัตราดอกเบี้ย _______ % ต่อปี
+3. กำหนดชำระคืนภายในวันที่ _______________
+4. หากผิดนัดชำระ ยินยอมเสียดอกเบี้ยผิดนัด 15% ต่อปี
+
+ลงชื่อ _________________ ผู้ให้กู้
+ลงชื่อ _________________ ผู้กู้
+พยาน _________________ 
+วันที่ _________________`
+                },
+                'rental': {
+                    title: 'สัญญาเช่าบ้าน',
+                    content: `สัญญาเช่าอสังหาริมทรัพย์
+
+ผู้ให้เช่า: _________________________
+ที่อยู่: ___________________________
+
+ผู้เช่า: ___________________________
+ที่อยู่: ___________________________
+
+ทรัพย์สินที่เช่า: ____________________
+ค่าเช่า: _____________ บาท/เดือน
+เงินมัดจำ: __________ บาท
+ระยะเวลาเช่า: _______ ปี
+
+เงื่อนไขการเช่า:
+1. ชำระค่าเช่าทุกวันที่ ___ ของเดือน
+2. ห้ามดัดแปลงโครงสร้างโดยไม่ได้รับอนุญาต
+3. รักษาทรัพย์สินให้อยู่ในสภาพดี
+4. แจ้งล่วงหน้า 30 วัน หากต้องการยกเลิกสัญญา
+
+ลงชื่อ _________________ ผู้ให้เช่า
+ลงชื่อ _________________ ผู้เช่า
+วันที่ _________________`
+                }
+            };
+
+            const doc = documents[docType];
+            if (doc) {
+                const blob = new Blob([doc.content], { type: 'text/plain;charset=utf-8' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = doc.title + '.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                alert(`ดาวน์โหลด "${doc.title}" เรียบร้อยแล้ว!`);
+            } else {
+                alert('เอกสารนี้กำลังอยู่ระหว่างการพัฒนา จะเปิดให้ใช้งานเร็วๆ นี้');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98743f14e5a0d03c',t:'MTc1OTI0MDgyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
